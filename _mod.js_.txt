@@ -1,0 +1,56 @@
+// Sandboxels Zombie Summoner Mod
+// This mod can be loaded via URL in Sandboxels
+
+(function() {
+    'use strict';
+    
+    // Zombie Summoner Button - Life Category
+    elements.zombieSummoner = {
+        color: "#4a4a4a",
+        category: "life",
+        state: "solid",
+        density: 1500,
+        tempHi: 300,
+        stateHi: "ash",
+        
+        onPlace: function(pixel) {
+            logMessage("Zombie Summoner placed!");
+        },
+        
+        onChange: function(pixel, element) {
+            if (element === "zombieSummoner") {
+                // Spawn zombies around this location
+                for (let i = 0; i < 5; i++) {
+                    let x = pixel.x + Math.random() * 20 - 10;
+                    let y = pixel.y + Math.random() * 20 - 10;
+                    
+                    createPixel("zombie", x, y);
+                }
+                logMessage("Zombies summoned!");
+            }
+        }
+    };
+
+    // Create the zombie element
+    if (!elements.zombie) {
+        elements.zombie = {
+            color: "#2d5016",
+            category: "life",
+            state: "solid",
+            density: 500,
+            
+            onTick: function(pixel) {
+                // Simple zombie AI - wanders randomly
+                let directions = [
+                    {x: 1, y: 0},
+                    {x: -1, y: 0},
+                    {x: 0, y: 1},
+                    {x: 0, y: -1}
+                ];
+                
+                let randomDir = directions[Math.floor(Math.random() * directions.length)];
+                tryMove(pixel, pixel.x + randomDir.x, pixel.y + randomDir.y);
+            }
+        };
+    }
+})();
